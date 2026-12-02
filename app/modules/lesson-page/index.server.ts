@@ -46,7 +46,7 @@ export function createLessonPage(database: Db) {
     getLessonProgressForCourse: (userId: number, courseId: number) =>
       getLessonProgressForCourse(database, userId, courseId),
     markLessonComplete: (userId: number, lessonId: number, now: Date) =>
-      markLessonComplete(database, userId, lessonId, now),
+      markLessonComplete(database, { userId, lessonId, now }),
     /** Never downgrades a completed lesson. */
     markLessonInProgress: (userId: number, lessonId: number) =>
       markLessonInProgress(database, userId, lessonId),
@@ -58,7 +58,11 @@ export function createLessonPage(database: Db) {
       lessonId: number,
       videoDurationSeconds: number
     ) =>
-      calculateWatchProgress(database, userId, lessonId, videoDurationSeconds),
+      calculateWatchProgress(database, {
+        userId,
+        lessonId,
+        videoDurationSeconds,
+      }),
 
     getCommentById: (commentId: number) => getCommentById(database, commentId),
     /** Top-level comments with their replies, oldest first. */
@@ -77,7 +81,7 @@ export function createLessonPage(database: Db) {
       userId: number,
       quizId: number,
       selectedAnswers: Record<number, number>
-    ) => computeResult(database, userId, quizId, selectedAnswers),
+    ) => computeResult(database, { userId, quizId, selectedAnswers }),
   };
 }
 

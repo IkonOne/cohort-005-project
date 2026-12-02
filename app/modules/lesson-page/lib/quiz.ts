@@ -68,10 +68,15 @@ export type QuestionResult = {
 
 export function computeResult(
   db: Db,
-
-  userId: number,
-  quizId: number,
-  selectedAnswers: Record<number, number>
+  {
+    userId,
+    quizId,
+    selectedAnswers,
+  }: {
+    userId: number;
+    quizId: number;
+    selectedAnswers: Record<number, number>;
+  }
 ) {
   try {
     const quiz = db.select().from(quizzes).where(eq(quizzes.id, quizId)).get();

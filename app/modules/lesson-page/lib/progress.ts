@@ -56,9 +56,7 @@ export function getLessonProgressForCourse(
 
 export function markLessonComplete(
   db: Db,
-  userId: number,
-  lessonId: number,
-  now: Date
+  { userId, lessonId, now }: { userId: number; lessonId: number; now: Date }
 ) {
   const existing = getLessonProgress(db, userId, lessonId);
 
@@ -131,10 +129,11 @@ export function getLastWatchPosition(db: Db, userId: number, lessonId: number) {
 
 export function calculateWatchProgress(
   db: Db,
-
-  userId: number,
-  lessonId: number,
-  videoDurationSeconds: number
+  {
+    userId,
+    lessonId,
+    videoDurationSeconds,
+  }: { userId: number; lessonId: number; videoDurationSeconds: number }
 ) {
   if (videoDurationSeconds <= 0) return 0;
 
