@@ -27,6 +27,24 @@ describe("describeNoteDraft", () => {
     expect(draft.status).toBe("saved");
   });
 
+  it("is saved after a save trims surrounding whitespace off the stored note", () => {
+    const draft = describeNoteDraft({
+      draft: "Generics\n",
+      savedBody: "Generics",
+    });
+    expect(draft.canSave).toBe(false);
+    expect(draft.status).toBe("saved");
+  });
+
+  it("measures the limit on the trimmed text, as the server does", () => {
+    const draft = describeNoteDraft({
+      draft: `${"a".repeat(2000)}  `,
+      savedBody: null,
+    });
+    expect(draft).toMatchObject({ tooLong: false, canSave: true });
+    expect(draft.counter).toBe("2,000 / 2,000");
+  });
+
   it("calls an edited note unsaved", () => {
     const draft = describeNoteDraft({
       draft: "Generics!",

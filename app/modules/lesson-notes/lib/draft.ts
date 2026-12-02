@@ -19,12 +19,14 @@ export function describeDraft({
   savedBody: string | null;
   error?: string;
 }): NoteDraft {
-  const tooLong = draft.length > MAX_NOTE_LENGTH;
-  const blank = draft.trim().length === 0;
-  const dirty = draft !== (savedBody ?? "");
+  // The server stores the trimmed text, so judge the draft the same way.
+  const trimmed = draft.trim();
+  const tooLong = trimmed.length > MAX_NOTE_LENGTH;
+  const blank = trimmed.length === 0;
+  const dirty = trimmed !== (savedBody ?? "");
 
   return {
-    counter: `${draft.length.toLocaleString("en")} / ${MAX_NOTE_LENGTH.toLocaleString("en")}`,
+    counter: `${trimmed.length.toLocaleString("en")} / ${MAX_NOTE_LENGTH.toLocaleString("en")}`,
     tooLong,
     // The server refuses an empty Note, so there is nothing to save.
     canSave: dirty && !blank && !tooLong,
