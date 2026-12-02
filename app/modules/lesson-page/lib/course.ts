@@ -31,10 +31,14 @@ export function getCourseWithDetails(db: Db, id: number) {
 
   if (!course) return null;
 
+  return { ...course, modules: getModulesWithLessons(db, id) };
+}
+
+function getModulesWithLessons(db: Db, courseId: number) {
   const courseModules = db
     .select()
     .from(modules)
-    .where(eq(modules.courseId, id))
+    .where(eq(modules.courseId, courseId))
     .orderBy(modules.position)
     .all();
 
@@ -50,13 +54,10 @@ export function getCourseWithDetails(db: Db, id: number) {
           .all()
       : [];
 
-  return {
-    ...course,
-    modules: courseModules.map((mod) => ({
-      ...mod,
-      lessons: courseLessons.filter((l) => l.moduleId === mod.id),
-    })),
-  };
+  return courseModules.map((mod) => ({
+    ...mod,
+    lessons: courseLessons.filter((l) => l.moduleId === mod.id),
+  }));
 }
 
 export function getLessonById(db: Db, id: number) {

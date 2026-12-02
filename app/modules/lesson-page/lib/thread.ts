@@ -70,6 +70,12 @@ export function getLessonThread(db: Db, lessonId: number): ThreadComment[] {
     };
   };
 
+  return nestReplies(rows, toThreadComment);
+}
+
+function nestReplies<
+  Row extends { parentId: number | null; deletedAt: string | null },
+>(rows: Row[], toThreadComment: (row: Row) => ThreadComment): ThreadComment[] {
   const topLevel: ThreadComment[] = [];
   const byId = new Map<number, ThreadComment>();
 
